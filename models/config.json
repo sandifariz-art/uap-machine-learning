@@ -1,0 +1,15 @@
+{
+  "vocab_size": 20000,
+  "max_len": 80,
+  "padding": "pre",
+  "embedding_dim": 128,
+  "rnn_units": 64,
+  "samples_per_class": 75000,
+  "total_samples": 150000,
+  "train_size": 105000,
+  "val_size": 22500,
+  "test_size": 22500,
+  "raw_total_rows": 515738,
+  "raw_positive_valid": 395896,
+  "raw_negative_valid": 318576
+}

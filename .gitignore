@@ -1,0 +1,27 @@
+# Dataset & file besar (jangan di-push ke GitHub karena >100MB)
+*.zip
+*.csv
+data/
+
+# Python & PDM
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pdm-build/
+.pdm-python
+*.egg-info/
+dist/
+build/
+
+# Frontend dependencies
+frontend/node_modules/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env

@@ -1,0 +1,24 @@
+[project]
+name = "hotel-sentiment-lstm-gru"
+version = "0.1.0"
+description = "Klasifikasi Sentimen Ulasan Hotel Berbahasa Inggris Menggunakan LSTM dan GRU Berbasis Web (Flask + React)"
+authors = [
+    {name = "Sandi Fariz Ahmadi", email = "sandifariz@example.com"},
+]
+dependencies = [
+    "flask>=3.0.0",
+    "flask-cors>=5.0.0",
+    "gunicorn>=22.0.0",
+    "tensorflow>=2.16.1,<2.20.0",
+    "numpy>=1.26.0,<2.1.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.5.0",
+    "joblib>=1.4.0",
+    "lime>=0.2.0.1",
+]
+requires-python = ">=3.10,<3.13"
+readme = "README.md"
+license = {text = "MIT"}
+
+[tool.pdm]
+distribution = false
