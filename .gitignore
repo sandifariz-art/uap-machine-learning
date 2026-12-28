@@ -25,3 +25,6 @@ Thumbs.db
 
 # Environment variables
 .env
+
+# Contoh kecil untuk demonstrasi batch
+!examples/reviews.csv

@@ -542,6 +542,11 @@ function SentimentDetailPanel({ result }) {
         </button>
       </div>
 
+      <p className="panel-sub">
+        Model dilatih untuk dua kelas. Label Netral / Campuran hanya menandai skor
+        dekat ambang (0,4–0,6), bukan kelas netral yang dipelajari model.
+        LIME menjelaskan kontribusi kata terhadap kelas positif.
+      </p>
       {showCleaned && (
         <div className="cleaned-preview">
           <span className="cleaned-tag">Cleaned ({cleanedText.split(" ").length} kata):</span>{" "}
@@ -1128,12 +1133,15 @@ function BatchView() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [rows, setRows] = useState([]);
+  const [truncated, setTruncated] = useState(false);
 
   async function handleUpload(e) {
     const file = e.target.files?.[0];
     if (!file) return;
     setError("");
     setLoading(true);
+    setRows([]);
+    setTruncated(false);
     try {
       const formData = new FormData();
       formData.append("file", file);
@@ -1144,6 +1152,7 @@ function BatchView() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Gagal memproses file.");
       setRows(data.results || []);
+      setTruncated(Boolean(data.truncated));
     } catch (err) {
       setError(err.message);
     } finally {
@@ -1200,6 +1209,7 @@ function BatchView() {
         />
         {loading && <p className="panel-sub" style={{ marginTop: 10 }}>Memproses ulasan...</p>}
         {error && <div className="error-box">{error}</div>}
+        {truncated && <p className="panel-sub">File berisi lebih dari 200 ulasan valid. Hanya 200 ulasan pertama diproses.</p>}
       </div>
 
       {rows.length > 0 && (
@@ -1272,7 +1282,7 @@ function DatasetView({ overview }) {
           <div className="kpi-value">
             {(cfg.padding || "pre").toUpperCase()} · {cfg.max_len || 80}
           </div>
-          <div className="kpi-sub" style={{ textAlign: "left" }}>Anti-vanishing gradient</div>
+          <div className="kpi-sub" style={{ textAlign: "left" }}>Padding di awal; gunakan 80 token pertama</div>
         </div>
       </div>
 
@@ -1293,9 +1303,19 @@ function DatasetView({ overview }) {
 
 function FineTuningView({ overview }) {
   const experiments = overview?.experiments || [];
+  const baselineVerified = experiments[0]?.evidence === "Artefak eksperimen ulang";
 
   return (
     <div className="stack-col">
+      <div className="panel-card">
+        <h2 className="panel-title">Status Bukti Eksperimen</h2>
+        <p className="panel-sub">
+          {baselineVerified
+            ? "Hasil eksperimen ulang baseline tersedia. Perbandingan mengubah padding dan patience bersamaan sehingga tidak mengisolasi pengaruh padding."
+            : "Baseline merupakan catatan historis yang belum dilengkapi artefak. Selisih terhadap baseline belum dapat dianggap sebagai peningkatan terverifikasi. Notebook menyediakan eksperimen baseline opsional pada split yang sama."}
+          {" "}Evaluasi akhir tersedia di models/evaluation_metrics.json.
+        </p>
+      </div>
       <div className="table-card">
         <table>
           <thead>
@@ -1306,6 +1326,7 @@ function FineTuningView({ overview }) {
               <th>LSTM Acc</th>
               <th>GRU Acc</th>
               <th>Insight</th>
+              <th>Bukti</th>
             </tr>
           </thead>
           <tbody>
@@ -1321,6 +1342,7 @@ function FineTuningView({ overview }) {
                   <span className="trend-pill up">{ex.gru_acc}</span>
                 </td>
                 <td>{ex.notes}</td>
+                <td>{ex.evidence}</td>
               </tr>
             ))}
           </tbody>
