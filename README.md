@@ -102,9 +102,8 @@ Evaluasi dilakukan pada **22.500 data uji (Test Set)** yang seimbang (`11.250` N
 
 ## 5. Live Demo Link
 
-- **Demo lokal:** http://127.0.0.1:5000 setelah server dijalankan.
-- **Live demo publik:** belum tersedia; proyek saat ini berjalan di localhost.
-- Deployment publik dan pengumpulan URL tetap perlu diselesaikan untuk memenuhi modul secara penuh.
+- **Live Demo (Railway):** https://uap-machine-learning-production-b67f0386.up.railway.app/
+- **Demo lokal:** http://127.0.0.1:5000 setelah server dijalankan secara lokal.
 
 ## 6. Menjalankan di Windows (localhost)
 

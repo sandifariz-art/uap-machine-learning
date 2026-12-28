@@ -150,6 +150,41 @@ function Icon({ name, size = 18 }) {
           <polyline points="8 7 17 7 17 16" />
         </svg>
       );
+    case "plus":
+      return (
+        <svg {...props}>
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+      );
+    case "mail":
+      return (
+        <svg {...props}>
+          <rect x="3" y="5" width="18" height="14" rx="2.5" />
+          <polyline points="3 7 12 13 21 7" />
+        </svg>
+      );
+    case "play":
+      return (
+        <svg {...props} fill="currentColor" stroke="none">
+          <polygon points="7 5 19 12 7 19 7 5" />
+        </svg>
+      );
+    case "swap":
+      return (
+        <svg {...props}>
+          <polyline points="17 2 21 6 17 10" />
+          <path d="M3 6h18" />
+          <polyline points="7 14 3 18 7 22" />
+          <path d="M21 18H3" />
+        </svg>
+      );
+    case "spark":
+      return (
+        <svg {...props}>
+          <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+        </svg>
+      );
     default:
       return (
         <svg {...props}>
@@ -157,71 +192,6 @@ function Icon({ name, size = 18 }) {
         </svg>
       );
   }
-}
-
-function polarToCartesian(cx, cy, r, angleDeg) {
-  const rad = (angleDeg * Math.PI) / 180;
-  return {
-    x: cx + r * Math.cos(rad),
-    y: cy + r * Math.sin(rad),
-  };
-}
-
-function describeArcCCW(cx, cy, r, startAngle, sweepDeg) {
-  const clampedSweep = Math.max(8, Math.min(350, sweepDeg));
-  const endAngle = startAngle - clampedSweep;
-  const start = polarToCartesian(cx, cy, r, startAngle);
-  const end = polarToCartesian(cx, cy, r, endAngle);
-  const largeArc = clampedSweep > 180 ? 1 : 0;
-  return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 0 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
-}
-
-function RadialGauge({ accuracy, precision, recall, f1, label, deltaText }) {
-  const accPct = Math.max(0, Math.min(1, accuracy || 0.9579));
-  const precRatio = Math.max(0.25, Math.min(1, ((precision || 0.96) - 0.5) / 0.5));
-  const recRatio = Math.max(0.25, Math.min(1, ((recall || 0.94) - 0.5) / 0.5));
-  const f1Ratio = Math.max(0.25, Math.min(1, ((f1 || 0.95) - 0.5) / 0.5));
-
-  const cx = 109;
-  const cy = 109;
-  const startAngle = -90;
-  const maxSweep = 250;
-
-  const rings = [
-    { r: 96, color: "#4453FF", sweep: maxSweep * Math.min(0.95, 0.45 + precRatio * 0.5) },
-    { r: 72, color: "#6E7BFF", sweep: maxSweep * Math.min(0.82, 0.38 + recRatio * 0.42) },
-    { r: 48, color: "#EF4444", sweep: maxSweep * Math.min(0.68, 0.3 + f1Ratio * 0.36) },
-  ];
-
-  return (
-    <div className="gauge-hero">
-      <svg className="gauge-svg" width="236" height="218" viewBox="0 0 236 218">
-        {rings.map((ring) => (
-          <g key={ring.r}>
-            <path
-              d={describeArcCCW(cx, cy, ring.r, startAngle, maxSweep)}
-              fill="none"
-              stroke="var(--border)"
-              strokeWidth="16.5"
-              strokeLinecap="round"
-            />
-            <path
-              d={describeArcCCW(cx, cy, ring.r, startAngle, ring.sweep)}
-              fill="none"
-              stroke={ring.color}
-              strokeWidth="16.5"
-              strokeLinecap="round"
-            />
-          </g>
-        ))}
-      </svg>
-      <div className="gauge-readout">
-        <div className="gauge-big">{(accPct * 100).toFixed(2)}%</div>
-        <div className="gauge-sub">{label}</div>
-        <span className="trend-pill up">{deltaText}</span>
-      </div>
-    </div>
-  );
 }
 
 function HighlightedReview({ text, weights }) {
@@ -249,9 +219,9 @@ function HighlightedReview({ text, weights }) {
         const alpha = Math.min(0.24, 0.08 + (Math.abs(w) / maxAbs) * 0.16);
         const bg =
           w >= 0
-            ? `rgba(68, 83, 255, ${alpha.toFixed(2)})`
+            ? `rgba(39, 138, 87, ${alpha.toFixed(2)})`
             : `rgba(239, 68, 68, ${alpha.toFixed(2)})`;
-        const fg = w >= 0 ? "#2430a8" : "#991b1b";
+        const fg = w >= 0 ? "#145335" : "#991b1b";
         return (
           <span
             key={idx}
@@ -273,10 +243,10 @@ function WordBubblesCard({ weights, modelName }) {
   const maxAbs = Math.max(...allWeights.map((w) => Math.abs(w.weight)), 0.001);
 
   const positions = [
-    { size: 88, top: 6, left: 48, bg: "rgba(68, 83, 255, 0.94)" },
-    { size: 74, top: 78, left: 6, bg: "rgba(96, 108, 255, 0.9)" },
-    { size: 68, top: 90, left: 76, bg: "rgba(122, 132, 255, 0.9)" },
-    { size: 58, top: 26, left: 2, bg: "rgba(148, 157, 255, 0.92)" },
+    { size: 88, top: 6, left: 48, bg: "rgba(20, 83, 53, 0.94)" },
+    { size: 74, top: 78, left: 6, bg: "rgba(39, 138, 87, 0.9)" },
+    { size: 68, top: 90, left: 76, bg: "rgba(83, 184, 132, 0.9)" },
+    { size: 58, top: 26, left: 2, bg: "rgba(116, 198, 157, 0.92)" },
   ];
 
   return (
@@ -359,144 +329,494 @@ function WordBubblesCard({ weights, modelName }) {
   );
 }
 
-function PillComparisonChart({ lstm, gru, onOpenReport }) {
-  const [selectedModel, setSelectedModel] = useState("GRU");
-  const [activeIdx, setActiveIdx] = useState(3);
+function DonezoAnalyticsChart({ lstm, gru }) {
+  const [model, setModel] = useState("GRU");
+  const [activeIdx, setActiveIdx] = useState(2);
+
+  const src = model === "GRU" ? gru : lstm;
 
   const calcSpecificity = (cm) => {
-    if (!cm || !cm[0]) return 0;
+    if (!cm || !cm[0]) return 96.83;
     const tn = cm[0][0] || 0;
     const fp = cm[0][1] || 0;
-    return tn + fp > 0 ? (tn / (tn + fp)) * 100 : 0;
+    return tn + fp > 0 ? (tn / (tn + fp)) * 100 : 96.83;
   };
 
-  const src = selectedModel === "GRU" ? gru : lstm;
-  const other = selectedModel === "GRU" ? lstm : gru;
-  const otherName = selectedModel === "GRU" ? "LSTM" : "GRU";
+  const getBestVal = (m) => {
+    const arr = m?.history?.val_accuracy;
+    if (!arr || arr.length === 0) return model === "GRU" ? 95.41 : 95.45;
+    return Math.max(...arr) * 100;
+  };
 
   const items = [
-    { label: "Accuracy", val: src.accuracy * 100, otherVal: other.accuracy * 100 },
-    { label: "Precision", val: src.precision * 100, otherVal: other.precision * 100 },
-    { label: "Recall", val: src.recall * 100, otherVal: other.recall * 100 },
-    { label: "F1-Score", val: src.f1_score * 100, otherVal: other.f1_score * 100 },
-    {
-      label: "Specificity",
-      val: calcSpecificity(src.confusion_matrix),
-      otherVal: calcSpecificity(other.confusion_matrix),
-    },
-    { label: "ROC-AUC", val: src.roc_auc * 100, otherVal: other.roc_auc * 100 },
+    { key: "Acc", label: "Accuracy", val: (src?.accuracy || 0.9579) * 100, tone: "striped" },
+    { key: "Prec", label: "Precision", val: (src?.precision || 0.9676) * 100, tone: "mid" },
+    { key: "Rec", label: "Recall", val: (src?.recall || 0.9476) * 100, tone: "mint" },
+    { key: "F1", label: "F1-Score", val: (src?.f1_score || 0.9575) * 100, tone: "dark" },
+    { key: "Spec", label: "Specificity", val: calcSpecificity(src?.confusion_matrix), tone: "striped" },
+    { key: "Val", label: "Best Val", val: getBestVal(src), tone: "striped" },
+    { key: "AUC", label: "ROC-AUC", val: (src?.roc_auc || 0.9852) * 100, tone: "striped" },
   ];
 
-  const yTicks = ["100%", "98%", "96%", "94%", "92%", "90%"];
-
-  const toHeightPct = (pct) => {
-    const clamped = Math.max(91.5, Math.min(99.6, pct));
-    return Number((((clamped - 90) / 10) * 100).toFixed(1));
+  const toHeightPct = (val) => {
+    const clamped = Math.max(91.5, Math.min(99.6, val));
+    return Number((36 + ((clamped - 90) / 10) * 58).toFixed(1));
   };
 
-  const activeItem = items[activeIdx] || items[0];
-  const delta = activeItem.val - activeItem.otherVal;
-
   return (
-    <div className="panel-card panel-card--chart">
-      <div className="eng-header">
-        <div className="eng-title-group">
-          <div className="eng-icon-circle">
-            <Icon name="bar-chart" size={17} />
-          </div>
-          <div>
-            <h2 className="panel-title">Metric Comparison</h2>
-            <p className="panel-sub">
-              {selectedModel} {activeItem.label}: {activeItem.val.toFixed(2)}% ({delta >= 0 ? "+" : ""}
-              {delta.toFixed(2)}% vs {otherName})
-            </p>
-          </div>
+    <div className="dz-card dz-analytics-card">
+      <div className="dz-card-head">
+        <div>
+          <h2 className="dz-card-title">Model Analytics</h2>
         </div>
-
-        <div className="eng-controls">
-          <div className="eng-seg" role="group" aria-label="Select model">
-            {["GRU", "LSTM"].map((m) => (
-              <button
-                key={m}
-                type="button"
-                className={`eng-seg-btn ${selectedModel === m ? "active" : ""}`}
-                onClick={() => setSelectedModel(m)}
-              >
-                {m}
-              </button>
-            ))}
-          </div>
-          {onOpenReport && (
+        <div className="dz-mini-seg" role="group" aria-label="Select model analytics">
+          {["GRU", "LSTM"].map((m) => (
             <button
+              key={m}
               type="button"
-              className="eng-arrow-btn"
-              onClick={onOpenReport}
-              title="Buka Model Report"
-              aria-label="Buka Model Report"
+              className={`dz-mini-seg-btn ${model === m ? "active" : ""}`}
+              onClick={() => setModel(m)}
             >
-              <Icon name="arrow-up-right" size={15} />
+              {m}
             </button>
-          )}
+          ))}
         </div>
       </div>
 
-      <div className="eng-chart-shell">
-        <div className="eng-yaxis" aria-hidden="true">
-          {yTicks.map((tick) => (
-            <span key={tick}>{tick}</span>
-          ))}
+      <div className="dz-bars-wrap">
+        <div className="dz-bars-grid">
+          {items.map((item, idx) => {
+            const isSelected = activeIdx === idx;
+            const hPct = toHeightPct(item.val);
+            return (
+              <button
+                key={item.key}
+                type="button"
+                className="dz-bar-col"
+                onMouseEnter={() => setActiveIdx(idx)}
+                onClick={() => setActiveIdx(idx)}
+                title={`${item.label}: ${item.val.toFixed(2)}%`}
+                aria-label={`${item.label} ${item.val.toFixed(2)}%`}
+              >
+                <div className="dz-bar-track">
+                  <div
+                    className={`dz-pill dz-pill--${item.tone} ${isSelected ? "is-selected" : ""}`}
+                    style={{ height: `${hPct}%` }}
+                  >
+                    {isSelected && (
+                      <>
+                        <span className="dz-pill-tag">{item.val.toFixed(1)}%</span>
+                        <span className="dz-pill-dot" aria-hidden="true" />
+                      </>
+                    )}
+                  </div>
+                </div>
+                <span className={`dz-bar-lbl ${isSelected ? "active" : ""}`}>{item.key}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DonezoCorpusGauge({ config }) {
+  const trainSize = config?.train_size || 105000;
+  const valSize = config?.val_size || 22500;
+  const testSize = config?.test_size || 22500;
+  const total = trainSize + valSize + testSize || 150000;
+
+  const trainPct = Math.round((trainSize / total) * 100);
+  const valPct = Math.round((valSize / total) * 100);
+  const testPct = Math.max(0, 100 - trainPct - valPct);
+
+  const r = 84;
+  const cx = 110;
+  const cy = 104;
+  const arcLen = Math.PI * r;
+  const trainLen = arcLen * (trainPct / 100);
+  const valLen = arcLen * (valPct / 100);
+
+  return (
+    <div className="dz-card dz-progress-card">
+      <div className="dz-card-head">
+        <h2 className="dz-card-title">Corpus Progress</h2>
+      </div>
+
+      <div className="dz-semi-wrap">
+        <svg className="dz-semi-svg" viewBox="0 0 220 116" aria-label="Corpus distribution semi circle">
+          <defs>
+            <pattern
+              id="dzHatch"
+              width="7"
+              height="7"
+              patternTransform="rotate(45 0 0)"
+              patternUnits="userSpaceOnUse"
+            >
+              <line x1="0" y1="0" x2="0" y2="7" stroke="#9BB2A4" strokeWidth="3.2" />
+            </pattern>
+          </defs>
+          {/* Full hatched base arc (Test remainder shows cleanly on right) */}
+          <path
+            d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
+            fill="none"
+            stroke="url(#dzHatch)"
+            strokeWidth="28"
+            strokeLinecap="round"
+          />
+          {/* Validation segment (dark forest green) */}
+          <path
+            d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
+            fill="none"
+            stroke="#134E32"
+            strokeWidth="28"
+            strokeLinecap="round"
+            strokeDasharray={`${trainLen + valLen} ${arcLen}`}
+          />
+          {/* Train segment (medium emerald) */}
+          <path
+            d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
+            fill="none"
+            stroke="#278A57"
+            strokeWidth="28"
+            strokeLinecap="round"
+            strokeDasharray={`${trainLen} ${arcLen}`}
+          />
+        </svg>
+
+        <div className="dz-semi-center">
+          <div className="dz-semi-val">{trainPct}%</div>
+          <div className="dz-semi-sub">Train Split ({(trainSize / 1000).toFixed(0)}K)</div>
+        </div>
+      </div>
+
+      <div className="dz-semi-legend">
+        <span>
+          <i className="dz-leg-dot dz-leg-dot--mid" />
+          Train {trainPct}%
+        </span>
+        <span>
+          <i className="dz-leg-dot dz-leg-dot--dark" />
+          Val {valPct}%
+        </span>
+        <span>
+          <i className="dz-leg-dot dz-leg-dot--hatch" />
+          Test {testPct}%
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function DashboardView({ overview, onNavigate }) {
+  const [trackerModel, setTrackerModel] = useState("GRU");
+
+  const lstmBench = overview?.metrics?.LSTM;
+  const gruBench = overview?.metrics?.GRU;
+  const cfg = overview?.config;
+
+  const gruAcc = gruBench ? `${(gruBench.accuracy * 100).toFixed(2)}%` : "95.79%";
+  const lstmAcc = lstmBench ? `${(lstmBench.accuracy * 100).toFixed(2)}%` : "95.62%";
+  const gruTime = gruBench ? gruBench.train_time_sec : 20.72;
+  const lstmTime = lstmBench ? lstmBench.train_time_sec : 29.01;
+  const speedup = (((lstmTime - gruTime) / lstmTime) * 100).toFixed(1);
+  const totalSamples = cfg?.total_samples || 150000;
+  const gruInfer = gruBench?.inference_ms_per_sample ?? 0.0174;
+  const lstmInfer = lstmBench?.inference_ms_per_sample ?? 0.0202;
+
+  const activeTime = trackerModel === "GRU" ? gruTime : lstmTime;
+  const activeInfer = trackerModel === "GRU" ? gruInfer : lstmInfer;
+  const formattedTime = `00:${activeTime.toFixed(2).padStart(5, "0")}`;
+
+  const benchmarks = [
+    {
+      abbr: "GR",
+      title: "GRU Network",
+      desc: "2.60M params · 5 epochs · Bidirectional disabled",
+      badge: gruAcc,
+      tone: "green",
+      bg: "#FDE8EC",
+      fg: "#B42352",
+    },
+    {
+      abbr: "LS",
+      title: "LSTM Network",
+      desc: "2.61M params · 6 epochs · Pre-padding seq 80",
+      badge: lstmAcc,
+      tone: "amber",
+      bg: "#DCFCE7",
+      fg: "#166534",
+    },
+    {
+      abbr: "PR",
+      title: "Pre-Padding Seq",
+      desc: "Padding at start fixes zero-tail vanishing",
+      badge: "Verified",
+      tone: "green",
+      bg: "#E0E7FF",
+      fg: "#3730A3",
+    },
+    {
+      abbr: "XM",
+      title: "LIME Explainer",
+      desc: "Word-level attribution across full vocabulary",
+      badge: "Ready",
+      tone: "pink",
+      bg: "#FEF3C7",
+      fg: "#92400E",
+    },
+  ];
+
+  const pipelineSteps = [
+    { title: "Raw Noise Cleaning", sub: "515K rows · placeholder filter", color: "#2563EB" },
+    { title: "Stratified Split", sub: "150K clean · 50:50 balanced", color: "#0D9488" },
+    { title: "Word Tokenization", sub: "20K vocab · pre-pad length 80", color: "#16A34A" },
+    { title: "GRU & LSTM Fit", sub: "T4 GPU · EarlyStopping p=3", color: "#F59E0B" },
+    { title: "Holdout Evaluation", sub: "22.5K test reviews + LIME", color: "#7C3AED" },
+  ];
+
+  return (
+    <div className="dz-dashboard">
+      {/* Page Title & Action CTA Row */}
+      <div className="dz-page-head">
+        <div>
+          <h1 className="dz-page-title">Dashboard</h1>
+          <p className="dz-page-sub">
+            Monitor, benchmark, and interpret LSTM vs GRU hotel sentiment models with ease.
+          </p>
+        </div>
+        <div className="dz-page-actions">
+          <button
+            type="button"
+            className="dz-btn-primary"
+            onClick={() => onNavigate("predict")}
+          >
+            <Icon name="plus" size={15} />
+            <span>Analyze Review</span>
+          </button>
+          <button
+            type="button"
+            className="dz-btn-outline"
+            onClick={() => onNavigate("batch")}
+          >
+            <span>Import Batch</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Row 1: 4 Equal KPI Cards */}
+      <div className="dz-kpi-row">
+        <div className="dz-kpi featured" onClick={() => onNavigate("report")}>
+          <div className="dz-kpi-head">
+            <span className="dz-kpi-title">GRU Test Accuracy</span>
+            <span className="dz-kpi-arrow">
+              <Icon name="arrow-up-right" size={15} />
+            </span>
+          </div>
+          <div className="dz-kpi-val">{gruAcc}</div>
+          <div className="dz-kpi-foot">
+            <span className="dz-foot-pill">+0.17%</span>
+            <span>Higher than LSTM baseline</span>
+          </div>
         </div>
 
-        <div className="eng-plot-col">
-          <div className="eng-plot-area">
-            <div className="eng-gridlines" aria-hidden="true">
-              {yTicks.map((tick) => (
-                <div key={tick} className="eng-gridline" />
-              ))}
-            </div>
+        <div className="dz-kpi" onClick={() => onNavigate("report")}>
+          <div className="dz-kpi-head">
+            <span className="dz-kpi-title">LSTM Test Accuracy</span>
+            <span className="dz-kpi-arrow">
+              <Icon name="arrow-up-right" size={15} />
+            </span>
+          </div>
+          <div className="dz-kpi-val">{lstmAcc}</div>
+          <div className="dz-kpi-foot">
+            <span className="dz-foot-pill">
+              {lstmBench ? lstmBench.roc_auc.toFixed(3) : "0.985"}
+            </span>
+            <span>ROC-AUC on 22.5k test</span>
+          </div>
+        </div>
 
-            <div className="eng-bars-grid">
-              {items.map((item, idx) => {
-                const isActive = activeIdx === idx;
-                const hPct = toHeightPct(item.val);
-                return (
-                  <button
-                    key={item.label}
-                    type="button"
-                    className={`eng-bar-slot ${isActive ? "active" : ""}`}
-                    onMouseEnter={() => setActiveIdx(idx)}
-                    onClick={() => setActiveIdx(idx)}
-                    aria-label={`${item.label} ${item.val.toFixed(2)}%`}
-                  >
-                    <div
-                      className={`eng-pill ${isActive ? "active" : ""}`}
-                      style={{ height: `${hPct}%` }}
-                    >
-                      {isActive && (
-                        <>
-                          <span className="eng-active-pill">
-                            {item.val.toFixed(2)}%
-                          </span>
-                          <span className="eng-active-dot" aria-hidden="true" />
-                        </>
-                      )}
-                    </div>
-                  </button>
-                );
-              })}
+        <div className="dz-kpi" onClick={() => onNavigate("tuning")}>
+          <div className="dz-kpi-head">
+            <span className="dz-kpi-title">Training Speedup</span>
+            <span className="dz-kpi-arrow">
+              <Icon name="arrow-up-right" size={15} />
+            </span>
+          </div>
+          <div className="dz-kpi-val">{speedup}%</div>
+          <div className="dz-kpi-foot">
+            <span className="dz-foot-pill">{gruTime}s</span>
+            <span>Faster vs {lstmTime}s LSTM</span>
+          </div>
+        </div>
+
+        <div className="dz-kpi" onClick={() => onNavigate("dataset")}>
+          <div className="dz-kpi-head">
+            <span className="dz-kpi-title">Balanced Corpus</span>
+            <span className="dz-kpi-arrow">
+              <Icon name="arrow-up-right" size={15} />
+            </span>
+          </div>
+          <div className="dz-kpi-val">{(totalSamples / 1000).toFixed(0)}K</div>
+          <div className="dz-kpi-foot">
+            <span>75k Pos · 75k Neg (50:50)</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Row 2 & Row 3: 9+3 Donezo Bento Grid */}
+      <div className="dz-bento-main">
+        {/* Left + Middle 9 Columns */}
+        <div className="dz-bento-left9">
+          <div className="dz-span6">
+            <DonezoAnalyticsChart lstm={lstmBench} gru={gruBench} />
+          </div>
+
+          <div className="dz-span3">
+            <div className="dz-card dz-reminder-card">
+              <div className="dz-card-head">
+                <h2 className="dz-card-title">Quick Inference</h2>
+              </div>
+              <div className="dz-reminder-body">
+                <div className="dz-reminder-hero">Test Live Hotel Review</div>
+                <p className="dz-reminder-sub">
+                  GRU · LSTM · LIME Word Attribution
+                </p>
+              </div>
+              <button
+                type="button"
+                className="dz-btn-primary dz-btn-block"
+                onClick={() => onNavigate("predict")}
+              >
+                <Icon name="spark" size={15} />
+                <span>Start Analyzer</span>
+              </button>
             </div>
           </div>
 
-          <div className="eng-xaxis">
-            {items.map((item, idx) => (
-              <span
-                key={item.label}
-                className={activeIdx === idx ? "active" : ""}
-                onMouseEnter={() => setActiveIdx(idx)}
+          <div className="dz-span5">
+            <div className="dz-card dz-collab-card">
+              <div className="dz-card-head">
+                <h2 className="dz-card-title">Model Benchmarks</h2>
+                <button
+                  type="button"
+                  className="dz-pill-action"
+                  onClick={() => onNavigate("tuning")}
+                >
+                  + Log
+                </button>
+              </div>
+
+              <div className="dz-collab-list">
+                {benchmarks.map((item) => (
+                  <div key={item.title} className="dz-collab-row">
+                    <div
+                      className="dz-mini-avatar"
+                      style={{ background: item.bg, color: item.fg }}
+                    >
+                      {item.abbr}
+                    </div>
+                    <div className="dz-collab-info">
+                      <div className="dz-collab-name">{item.title}</div>
+                      <div className="dz-collab-desc">{item.desc}</div>
+                    </div>
+                    <span className={`dz-status-tag dz-status-tag--${item.tone}`}>
+                      {item.badge}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="dz-span4">
+            <DonezoCorpusGauge config={cfg} />
+          </div>
+        </div>
+
+        {/* Right 3 Columns */}
+        <div className="dz-bento-right3">
+          <div className="dz-card dz-pipeline-card">
+            <div className="dz-card-head">
+              <h2 className="dz-card-title">Pipeline</h2>
+              <button
+                type="button"
+                className="dz-pill-action"
+                onClick={() => onNavigate("dataset")}
               >
-                {item.label}
-              </span>
-            ))}
+                + EDA
+              </button>
+            </div>
+
+            <div className="dz-pipeline-list">
+              {pipelineSteps.map((st, idx) => (
+                <div key={st.title} className="dz-pipe-row">
+                  <span
+                    className="dz-pipe-badge"
+                    style={{
+                      background: `${st.color}18`,
+                      color: st.color,
+                    }}
+                  >
+                    {idx + 1}
+                  </span>
+                  <div className="dz-pipe-text">
+                    <div className="dz-pipe-title">{st.title}</div>
+                    <div className="dz-pipe-sub">{st.sub}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="dz-tracker-card">
+            <svg
+              className="dz-wave-bg"
+              viewBox="0 0 320 220"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M0 150 C 70 90, 140 200, 220 120 C 270 70, 300 100, 320 80 L 320 220 L 0 220 Z"
+                fill="rgba(39, 138, 87, 0.25)"
+              />
+              <path
+                d="M0 180 C 80 120, 170 215, 255 145 C 285 120, 308 130, 320 118 L 320 220 L 0 220 Z"
+                fill="rgba(16, 73, 46, 0.55)"
+              />
+            </svg>
+            <div className="dz-tracker-inner">
+              <div className="dz-tracker-label">
+                Training Time ({trackerModel})
+              </div>
+              <div className="dz-tracker-clock">{formattedTime}</div>
+              <div className="dz-tracker-meta">
+                {activeInfer} ms / review inference
+              </div>
+              <div className="dz-tracker-btns">
+                <button
+                  type="button"
+                  className="dz-circle-ctrl dz-circle-ctrl--white"
+                  onClick={() =>
+                    setTrackerModel((m) => (m === "GRU" ? "LSTM" : "GRU"))
+                  }
+                  title={`Switch to ${trackerModel === "GRU" ? "LSTM" : "GRU"} timing`}
+                  aria-label="Toggle GRU or LSTM timing"
+                >
+                  <Icon name="swap" size={15} />
+                </button>
+                <button
+                  type="button"
+                  className="dz-circle-ctrl dz-circle-ctrl--red"
+                  onClick={() => onNavigate("predict")}
+                  title="Run live prediction"
+                  aria-label="Run live prediction"
+                >
+                  <Icon name="play" size={14} />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -562,7 +882,7 @@ function SentimentDetailPanel({ result }) {
             </span>
             <div className="lime-legend">
               <span>
-                <span className="legend-dot" style={{ background: "#4453FF" }} />
+                <span className="legend-dot" style={{ background: "#278A57" }} />
                 Positif
               </span>
               <span>
@@ -579,277 +899,8 @@ function SentimentDetailPanel({ result }) {
   );
 }
 
-function CorpusSplitCard({ config }) {
-  const trainSize = config?.train_size || 105000;
-  const valSize = config?.val_size || 22500;
-  const testSize = config?.test_size || 22500;
-  const totalSamples = config?.total_samples || 150000;
-  const vocabSize = config?.vocab_size || 20000;
-
-  const bubbles = [
-    { label: "105K", sub: "Train", size: 84, top: 2, left: 46, bg: "rgba(68, 83, 255, 0.94)" },
-    { label: "22.5K", sub: "Val", size: 68, top: 72, left: 6, bg: "rgba(96, 108, 255, 0.9)" },
-    { label: "22.5K", sub: "Test", size: 64, top: 82, left: 72, bg: "rgba(122, 132, 255, 0.9)" },
-    { label: "20K", sub: "Vocab", size: 54, top: 20, left: 2, bg: "rgba(148, 157, 255, 0.92)" },
-  ];
-
-  const rows = [
-    { name: "Train Split", detail: `${(trainSize / 1000).toFixed(0)}K (70%)`, pct: 70 },
-    { name: "Validation Split", detail: `${(valSize / 1000).toFixed(1)}K (15%)`, pct: 15 },
-    { name: "Test Split", detail: `${(testSize / 1000).toFixed(1)}K (15%)`, pct: 15 },
-    { name: "Vocabulary", detail: `${(vocabSize / 1000).toFixed(0)}K tokens`, pct: 40 },
-  ];
-
-  return (
-    <div className="panel-card panel-card--corpus">
-      <div className="panel-head">
-        <div>
-          <h2 className="panel-title">Corpus Distribution</h2>
-          <p className="panel-sub">Stratified split from {(totalSamples / 1000).toFixed(0)}K clean reviews</p>
-        </div>
-        <span className="pill-select">{(totalSamples / 1000).toFixed(0)}K</span>
-      </div>
-
-      <div className="growth-grid">
-        <div className="bubble-cluster">
-          {bubbles.map((b) => (
-            <div
-              key={b.sub}
-              className="bubble-node"
-              style={{
-                width: b.size,
-                height: b.size,
-                top: b.top,
-                left: b.left,
-                background: b.bg,
-              }}
-            >
-              <span className="bubble-word">{b.label}</span>
-              <span className="bubble-val">{b.sub}</span>
-            </div>
-          ))}
-        </div>
-
-        <div className="token-bars-list" style={{ maxHeight: "none", overflow: "visible" }}>
-          {rows.map((r) => (
-            <div key={r.name} className="token-bar-item">
-              <div className="token-bar-meta">
-                <span className="token-bar-name">{r.name}</span>
-                <span className="token-bar-num">{r.detail}</span>
-              </div>
-              <div className="thin-track">
-                <div className="thin-fill-blue" style={{ width: `${r.pct}%` }} />
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function DashboardView({ overview, onOpenReport }) {
-  const [gaugeModel, setGaugeModel] = useState("GRU");
-
-  const lstmBench = overview?.metrics?.LSTM;
-  const gruBench = overview?.metrics?.GRU;
-  const cfg = overview?.config;
-  const activeBench = gaugeModel === "GRU" ? gruBench : lstmBench;
-
-  const gruAcc = gruBench ? `${(gruBench.accuracy * 100).toFixed(2)}%` : "95.79%";
-  const lstmAcc = lstmBench ? `${(lstmBench.accuracy * 100).toFixed(2)}%` : "95.62%";
-  const gruTime = gruBench ? gruBench.train_time_sec : 20.72;
-  const lstmTime = lstmBench ? lstmBench.train_time_sec : 29.01;
-  const speedup = (((lstmTime - gruTime) / lstmTime) * 100).toFixed(1);
-  const totalSamples = cfg?.total_samples || 150000;
-
-  return (
-    <div className="dashboard-fit-grid">
-      {/* Left Column: 2x2 Pure Analytics KPIs + Pill Comparison Chart */}
-      <div className="dashboard-fit-col-left">
-        <div className="kpi-grid">
-          <div className="kpi-card featured">
-            <div className="kpi-top">
-              <div className="kpi-icon-box">
-                <Icon name="cpu" size={18} />
-              </div>
-              <span className="trend-pill up">+0.17%</span>
-            </div>
-            <div>
-              <div className="kpi-label">GRU Test Accuracy</div>
-              <div className="kpi-bottom">
-                <div className="kpi-value">{gruAcc}</div>
-                <div className="kpi-sub">
-                  {gruTime}s train
-                  <br />
-                  22.5k test
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="kpi-card">
-            <div className="kpi-top">
-              <div className="kpi-icon-box">
-                <Icon name="check" size={18} />
-              </div>
-              <span className="trend-pill up">
-                {lstmBench ? `${lstmBench.roc_auc.toFixed(3)} AUC` : "0.985 AUC"}
-              </span>
-            </div>
-            <div>
-              <div className="kpi-label">LSTM Test Accuracy</div>
-              <div className="kpi-bottom">
-                <div className="kpi-value">{lstmAcc}</div>
-                <div className="kpi-sub">
-                  {lstmTime}s train
-                  <br />
-                  22.5k test
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="kpi-card">
-            <div className="kpi-top">
-              <div className="kpi-icon-box">
-                <Icon name="bolt" size={18} />
-              </div>
-              <span className="trend-pill up">Faster GRU</span>
-            </div>
-            <div>
-              <div className="kpi-label">Training Speedup</div>
-              <div className="kpi-bottom">
-                <div className="kpi-value">{speedup}%</div>
-                <div className="kpi-sub">
-                  {gruTime}s vs {lstmTime}s
-                  <br />
-                  T4 GPU Colab
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="kpi-card">
-            <div className="kpi-top">
-              <div className="kpi-icon-box">
-                <Icon name="database" size={18} />
-              </div>
-              <span className="trend-pill up">50:50 Split</span>
-            </div>
-            <div>
-              <div className="kpi-label">Balanced Corpus</div>
-              <div className="kpi-bottom">
-                <div className="kpi-value">{totalSamples.toLocaleString()}</div>
-                <div className="kpi-sub">
-                  75k Pos · 75k Neg
-                  <br />
-                  Pre-padded (80)
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {lstmBench && gruBench ? (
-          <PillComparisonChart
-            lstm={lstmBench}
-            gru={gruBench}
-            onOpenReport={onOpenReport}
-          />
-        ) : (
-          <div className="panel-card">
-            <div className="panel-sub">Memuat grafik perbandingan metrik...</div>
-          </div>
-        )}
-      </div>
-
-      {/* Right Column: Radial Gauge + Corpus Split Bubble Card */}
-      <div className="dashboard-fit-col-right">
-        <div className="panel-card panel-card--stat">
-          <div className="panel-head">
-            <div>
-              <h2 className="panel-title">Model Statistic</h2>
-              <p className="panel-sub">Evaluation summary on test data</p>
-            </div>
-            <select
-              className="pill-select"
-              value={gaugeModel}
-              onChange={(e) => setGaugeModel(e.target.value)}
-              aria-label="Select model statistic"
-            >
-              <option value="GRU">GRU</option>
-              <option value="LSTM">LSTM</option>
-            </select>
-          </div>
-
-          <RadialGauge
-            accuracy={activeBench?.accuracy || 0.9579}
-            precision={activeBench?.precision || 0.9676}
-            recall={activeBench?.recall || 0.9476}
-            f1={activeBench?.f1_score || 0.9575}
-            label={`${gaugeModel} Accuracy`}
-            deltaText={gaugeModel === "GRU" ? `Faster ${speedup}%` : "AUC 0.9854"}
-          />
-
-          <div className="stat-rows">
-            <div className="stat-row">
-              <div className="stat-row-left">
-                <div className="mini-icon">
-                  <span className="ring-dot" style={{ background: "#4453FF" }} />
-                </div>
-                <span>Precision</span>
-              </div>
-              <div className="stat-row-right">
-                <span>
-                  {activeBench ? `${(activeBench.precision * 100).toFixed(2)}%` : "-"}
-                </span>
-                <span className="trend-pill up">High</span>
-              </div>
-            </div>
-
-            <div className="stat-row">
-              <div className="stat-row-left">
-                <div className="mini-icon">
-                  <span className="ring-dot" style={{ background: "#6E7BFF" }} />
-                </div>
-                <span>Recall</span>
-              </div>
-              <div className="stat-row-right">
-                <span>
-                  {activeBench ? `${(activeBench.recall * 100).toFixed(2)}%` : "-"}
-                </span>
-                <span className="trend-pill up">Stable</span>
-              </div>
-            </div>
-
-            <div className="stat-row">
-              <div className="stat-row-left">
-                <div className="mini-icon">
-                  <span className="ring-dot" style={{ background: "#EF4444" }} />
-                </div>
-                <span>F1-Score</span>
-              </div>
-              <div className="stat-row-right">
-                <span>
-                  {activeBench ? `${(activeBench.f1_score * 100).toFixed(2)}%` : "-"}
-                </span>
-                <span className="trend-pill up">
-                  {activeBench ? activeBench.roc_auc.toFixed(3) : "-"} AUC
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <CorpusSplitCard config={cfg} />
-      </div>
-    </div>
-  );
-}
-
-function PredictView() {
-  const [text, setText] = useState(SAMPLE_REVIEWS[0].text);
+function PredictView({ initialQuery }) {
+  const [text, setText] = useState(initialQuery || SAMPLE_REVIEWS[0].text);
   const [explain, setExplain] = useState(true);
   const [explainModel, setExplainModel] = useState("GRU");
   const [loading, setLoading] = useState(false);
@@ -882,8 +933,10 @@ function PredictView() {
   }
 
   useEffect(() => {
-    runAnalysis(SAMPLE_REVIEWS[0].text, true, "GRU");
-  }, []);
+    const startText = initialQuery || SAMPLE_REVIEWS[0].text;
+    setText(startText);
+    runAnalysis(startText, true, "GRU");
+  }, [initialQuery]);
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -1069,7 +1122,7 @@ function ReportView({ overview }) {
 
   return (
     <div className="stack-col">
-      {lstm && gru && <PillComparisonChart lstm={lstm} gru={gru} />}
+      {lstm && gru && <DonezoAnalyticsChart lstm={lstm} gru={gru} />}
 
       {lstm && gru && (
         <div className="table-card">
@@ -1379,21 +1432,21 @@ const PAGE_TITLES = {
 
 const NAV_GROUPS = [
   {
-    section: "Workspace",
-    shortSection: "Work",
+    section: "Menu",
+    shortSection: "Menu",
     items: [
       { id: "dashboard", label: "Dashboard", icon: "home", shortcut: "1" },
-      { id: "predict", label: "Predict Sentiment", icon: "search", shortcut: "2" },
+      { id: "predict", label: "Predict", icon: "search", shortcut: "2", pill: "LIME" },
       { id: "batch", label: "Batch Check", icon: "layers", shortcut: "3" },
+      { id: "report", label: "Analytics", icon: "report", shortcut: "4" },
+      { id: "dataset", label: "Dataset", icon: "database", shortcut: "5" },
     ],
   },
   {
-    section: "Analytics",
-    shortSection: "Data",
+    section: "General",
+    shortSection: "Gen",
     items: [
-      { id: "report", label: "Model Report", icon: "report", shortcut: "4" },
-      { id: "dataset", label: "Dataset & EDA", icon: "database", shortcut: "5" },
-      { id: "tuning", label: "Fine-Tuning Log", icon: "sliders", shortcut: "6" },
+      { id: "tuning", label: "Experiments", icon: "sliders", shortcut: "6" },
     ],
   },
 ];
@@ -1408,6 +1461,8 @@ export default function App() {
   const [page, setPage] = useState("dashboard");
   const [overview, setOverview] = useState(null);
   const [isOnline, setIsOnline] = useState(true);
+  const [quickQuery, setQuickQuery] = useState("");
+  const [submittedQuery, setSubmittedQuery] = useState("");
   const [collapsed, setCollapsed] = useState(() => {
     try {
       return localStorage.getItem("hs_sidebar_collapsed") === "1";
@@ -1477,6 +1532,15 @@ export default function App() {
     setTheme(next);
   }
 
+  function handleQuickSearch(e) {
+    e.preventDefault();
+    const cleaned = quickQuery.trim();
+    if (cleaned) {
+      setSubmittedQuery(cleaned);
+    }
+    setPage("predict");
+  }
+
   const meta = PAGE_TITLES[page] || PAGE_TITLES.dashboard;
   const isDashboardFit = page === "dashboard";
 
@@ -1486,11 +1550,15 @@ export default function App() {
       data-theme={theme}
     >
       <aside className="sidebar">
-        <div>
+        <div className="sidebar-top">
           <div className="brand-row">
             <div className="brand-left">
               <div className="brand-logo" title="HotelSense">
-                <Icon name="cpu" size={18} />
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M8.5 11.5c1.2-2.2 5.8-2.2 7 0" />
+                  <path d="M9.5 15c1.5 1.3 3.5 1.3 5 0" />
+                </svg>
               </div>
               {!collapsed && <span className="brand-title">HotelSense</span>}
             </div>
@@ -1527,18 +1595,20 @@ export default function App() {
                       <Icon name={item.icon} size={17} />
                       {!collapsed && <span>{item.label}</span>}
                     </span>
-                    {!collapsed && <span className="kbd-hint">{item.shortcut}</span>}
+                    {!collapsed &&
+                      (item.pill ? (
+                        <span className="nav-badge">{item.pill}</span>
+                      ) : (
+                        <span className="kbd-hint">{item.shortcut}</span>
+                      ))}
                   </button>
                 ))}
               </div>
             </div>
           ))}
-        </div>
 
-        <div className="sidebar-footer">
           {!collapsed ? (
-            <>
-              <div className="theme-switcher-label">Eye Comfort</div>
+            <div className="sidebar-theme-row">
               <div className="theme-seg" role="group" aria-label="Theme appearance">
                 {THEMES.map((t) => (
                   <button
@@ -1547,55 +1617,97 @@ export default function App() {
                     className={`theme-seg-btn ${theme === t.id ? "active" : ""}`}
                     onClick={() => setTheme(t.id)}
                   >
-                    <Icon name={t.icon} size={13} />
+                    <Icon name={t.icon} size={12} />
                     <span>{t.label}</span>
                   </button>
                 ))}
               </div>
-            </>
+            </div>
           ) : (
-            <button
-              type="button"
-              className="theme-cycle-btn"
-              onClick={cycleTheme}
-              title={`Theme: ${theme} (click to switch)`}
-              aria-label="Cycle theme"
-            >
-              <Icon
-                name={theme === "dark" ? "moon" : theme === "warm" ? "coffee" : "sun"}
-                size={15}
-              />
-            </button>
+            <div style={{ marginTop: 12 }}>
+              <button
+                type="button"
+                className="theme-cycle-btn"
+                onClick={cycleTheme}
+                title={`Theme: ${theme}`}
+                aria-label="Cycle theme"
+              >
+                <Icon
+                  name={theme === "dark" ? "moon" : theme === "warm" ? "coffee" : "sun"}
+                  size={15}
+                />
+              </button>
+            </div>
           )}
+        </div>
 
-          <div
-            className="status-pill"
-            title={isOnline ? "LSTM & GRU models ready" : "Backend offline"}
-          >
-            <span className="status-left">
+        <div className="sidebar-footer">
+          {!collapsed ? (
+            <div className="dz-sidebar-promo">
+              <svg
+                className="dz-wave-bg"
+                viewBox="0 0 220 140"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M0 95 C 50 55, 110 120, 175 75 C 195 62, 210 68, 220 62 L 220 140 L 0 140 Z"
+                  fill="rgba(39, 138, 87, 0.28)"
+                />
+                <path
+                  d="M0 118 C 65 80, 135 135, 220 92 L 220 140 L 0 140 Z"
+                  fill="rgba(20, 83, 53, 0.55)"
+                />
+              </svg>
+              <div className="dz-promo-inner">
+                <div className="dz-promo-dot-row">
+                  <span className={`status-dot ${isOnline ? "" : "offline"}`} />
+                  <span>{isOnline ? "Models Ready" : "Offline"}</span>
+                </div>
+                <div className="dz-promo-title">Live Review XAI</div>
+                <p className="dz-promo-sub">Inspect word weights via LIME</p>
+                <button
+                  type="button"
+                  className="dz-promo-btn"
+                  onClick={() => setPage("predict")}
+                >
+                  Open Predictor
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div
+              className="status-pill"
+              title={isOnline ? "LSTM & GRU models ready" : "Backend offline"}
+            >
               <span className={`status-dot ${isOnline ? "" : "offline"}`} />
-              {!collapsed && <span>{isOnline ? "Models Ready" : "Offline"}</span>}
-            </span>
-            {!collapsed && <span className="status-meta">150k · LIME</span>}
-          </div>
+            </div>
+          )}
         </div>
       </aside>
 
       <main className={`main-content ${isDashboardFit ? "main-content--fit" : ""}`}>
-        <header className="header-bar">
-          <div>
-            <h1 className="header-title">{meta.title}</h1>
-            <p className="header-sub">{meta.sub}</p>
-          </div>
+        <header className="dz-topbar">
+          <form className="dz-search-pill" onSubmit={handleQuickSearch}>
+            <Icon name="search" size={16} />
+            <input
+              type="text"
+              value={quickQuery}
+              onChange={(e) => setQuickQuery(e.target.value)}
+              placeholder="Search review or analyze sentiment..."
+              aria-label="Quick sentiment review search"
+            />
+            <span className="dz-shortcut-key">⌘ F</span>
+          </form>
 
           <div className="header-actions">
             <button
               type="button"
               className="icon-circle-btn"
-              title="Predict Sentiment"
-              onClick={() => setPage("predict")}
+              title="Batch Check"
+              onClick={() => setPage("batch")}
             >
-              <Icon name="search" size={16} />
+              <Icon name="mail" size={16} />
             </button>
             <button
               type="button"
@@ -1615,13 +1727,20 @@ export default function App() {
           </div>
         </header>
 
+        {!isDashboardFit && (
+          <div className="dz-subpage-head">
+            <h1 className="header-title">{meta.title}</h1>
+            <p className="header-sub">{meta.sub}</p>
+          </div>
+        )}
+
         {page === "dashboard" && (
           <DashboardView
             overview={overview}
-            onOpenReport={() => setPage("report")}
+            onNavigate={(target) => setPage(target)}
           />
         )}
-        {page === "predict" && <PredictView />}
+        {page === "predict" && <PredictView initialQuery={submittedQuery} />}
         {page === "batch" && <BatchView />}
         {page === "report" && <ReportView overview={overview} />}
         {page === "dataset" && <DatasetView overview={overview} />}
