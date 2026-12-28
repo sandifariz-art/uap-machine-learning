@@ -155,3 +155,7 @@ pengaruh padding. Waktu training total juga dipengaruhi perbedaan jumlah epoch.
 
 Panduan demonstrasi, keterbatasan analisis, dan pekerjaan pengumpulan akhir terdapat di
 [Persiapan UAP](docs/persiapan-uap.md).
+
+## 8. Deployment Railway
+
+Panduan perbaikan error startup, build React, dan pengaturan Railway tersedia di [Deployment Railway](docs/deploy-railway.md). Dockerfile memakai Python 3.12, TensorFlow CPU, dan Gunicorn dengan entry point app:app.
